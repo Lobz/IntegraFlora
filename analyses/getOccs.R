@@ -232,3 +232,19 @@ ucs$slug <- NULL
 write.csv(ucs, file.path(results_dir, "summary_getOccs.csv"), row.names=FALSE)
 print("Finished getting occs for each UC. Summary of records:")
 summary(ucs$NumRecords)
+
+print("Making state checklists...")
+
+ucs[i,] <- makeThreeChecklists(
+    Nome_UC = STATEPROVINCE,
+    total = corpus,
+    checklist_dir = results_dir,
+    includeAlgae = includeAlgae,
+    includeBryophyta = includeBryophyta,
+    includeFungi = includeFungi,
+    includeSubspecies = includeSubspecies,
+    includeGenus = includeGenus,
+    includeFamily = includeFamily
+)
+
+print("Finished state checklists.")
