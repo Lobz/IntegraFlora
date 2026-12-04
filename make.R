@@ -1,12 +1,14 @@
 # Please read the README before running this
-if(!require(integraFlora)) devtools::load_all()
 library(plantR)
+devtools::load_all()
 
 # Load user options
 source("config.R")
 
 # Prepare list of Locations
 source("analyses/createUCsummary.R")
+# Make gazetteer
+source("analyses/createUCgazetteer.R")
 
 # Format data from each source
 source("analyses/formatData/GBIF.R")
@@ -22,7 +24,7 @@ source("analyses/treatData.R")
 source("analyses/deduplicate.R")
 
 # Clean old files
-# source("analyses/cleanResults.R")
+source("analyses/cleanResults.R")
 # Filter occs for each UC
 source("analyses/getOccs.R")
 # Generate checklists
