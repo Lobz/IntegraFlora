@@ -4,12 +4,12 @@
 # Default is 4e5 (400000)
 chunk_size = 4e5
 # Options for parallelization in treating data
-PARALLEL = TRUE
+PARALLEL = FALSE
 CORES = max(2, parallel::detectCores()-2)
 
 # This tool is optimized to treat a single province at a time
 COUNTRY = "Brazil"
-STATEPROVINCE = "Rio de Janeiro"
+STATEPROVINCE = "São Paulo"
 SUBSETTOPROVINCE = TRUE
 
 # Select which groups to include or remove

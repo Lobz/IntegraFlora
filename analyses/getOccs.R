@@ -55,20 +55,11 @@ if (nrow(LT) > 0) {
 
 # Read table of alternative names and locality names
 checkedLocations <- read.csv("data-input/Locations/extraTables/checkedLocations.csv")
+# Subset to UCs in the state and with names in the ucs table
 checkedLocations$slug <- toupper(slug(standardize_uc_name(checkedLocations$Nome_UC)))
 checkedLocations <- subset(checkedLocations, slug %in% ucs$slug)
-
-# add oficial names
-officialNames <- data.frame(Nome_UC = standardize_uc_name(ucs$name), Municipio="QUALQUER", Nome_Alternativo = ucs$name, Relação = "Igual", Confiança = "Ouro", slug = ucs$slug)
-checkedLocations <- checkedLocations[, c("Nome_UC", "Municipio", "Nome_Alternativo", "Relação", "Confiança", "slug")]
-LT <- rbind(checkedLocations, officialNames)
-
-# Generate string for regex grepl in locality data
-LT$uc_strings <- paste0("(",generate_uc_string(LT$Nome_Alternativo),")")
-# Summarize alternative names
-LT <- aggregate(LT$uc_strings, list(slug = LT$slug, Municipio = LT$Municipio, relationship = LT$Relação, confidenceLocality = LT$Confiança), function(x) paste(unique(x), collapse="|"))
-
-# Temporary
+# Consolidate table with alternative names and generate regex strings for searching
+LT <- consolidateNamesTable(checkedLocations, extraNames = ucs$name)
 LT <- subset(LT, confidenceLocality == "Ouro")
 
 # Pre-treated data from GBIF, REflora and JABOT
@@ -91,22 +82,13 @@ occs_plantr <- sapply(ucs$slug, function(s) {
     }
 }, USE.NAMES = TRUE, simplify = FALSE)
 
-# Use regex to look for more occs
+# Use the shared name search helper to match UC names against the corpus
 print("Searching with regex...")
-occs_string_mun <- pairwiseMap(LT$x, LT$Municipio, function(str, mun) {
-    if(mun %in% c("QUALQUER","",NA,"Qualquer") | is.na(mun)) {
-        res <- searchLoc(str, corpus)
-    } else {
-        in_mun <- which(corpus$municipality.correct == mun)
-        res <- rep(FALSE, nrow(corpus))
-        res[in_mun] <- searchLoc(str, corpus[in_mun, ])
-    }
-    res
-}, simplify = FALSE)
-# Combine positive matches from different municipalities
-occs_string <- sapply(unique(LT$slug), function(n) {Reduce("|", occs_string_mun[LT$slug==n])}, simplify = FALSE, USE.NAMES = TRUE)
+occs_string <- nameSearch(ucs, corpus, LT, degrees = "Ouro")
 # Combine matches from occs_plantr and occs_string
-occs_locality <- pairwiseMap(occs_plantr[names(occs_string)], occs_string, FUN=function(x,y) {x|y})
+occs_locality <- pairwiseMap(occs_plantr[names(occs_string)],
+                            occs_string,
+                            FUN = function(x, y) x | y)
 names(occs_locality) <- names(occs_string)
 
 # Select a subset of UCs (for testing)
@@ -115,14 +97,7 @@ names(occs_locality) <- names(occs_string)
 
 # Shape data
 print("Loading multipolygons...")
-shapes <- st_read("data-input/Locations/shapes/cnuc_2025_08/cnuc_2025_08.shp")
-shapes <- subset(shapes, uf == toupper(STATEPROVINCE))
-shapes$slug <- slug(standardize_uc_name(shapes$nome_uc))
-shapes <- subset(shapes, slug %in% ucs$slug)
-shapes <- shapes[order(shapes$slug), ]
-
-# Fix shapes with invalid geometry
-shapes <- st_make_valid(shapes)
+shapes <- readRDS(file.path(results_dir, "maps.rds"))
 
 # Data with valid coordinates: either original coordinates or locality
 print("Selecting and correcting valid georeferenced points (original coords) ...")
