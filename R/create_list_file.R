@@ -228,8 +228,8 @@ formatRDS <- function(corpus) {
 #'   version of `Nome_UC`.
 #' @param bf A data frame containing taxonomic and bibliographic information
 #'   for matching and formatting records.
-#' @param results_dir Directory where the results will be saved. Defaults to the
-#'   `RESULTS_DIR` environment variable or "results" if not set.
+#' @param checklist_dir Directory where checklist CSV files will be saved.
+#'   Defaults to `RESULTS_DIR/checklist` or `results/checklist`.
 #' @param includeAlgae Logical, should algae records be included?
 #' @param includeBryophyta Logical, should bryophyte records be included?
 #' @param includeFungi Logical, should fungi records be included?
@@ -252,11 +252,16 @@ formatRDS <- function(corpus) {
 #' @export
 makeThreeChecklists <- function(Nome_UC, total, uc_line = NULL,
                                nome_file = slug(Nome_UC), bf = NULL,
-                               results_dir = Sys.getenv("RESULTS_DIR"),
+                               checklist_dir = NULL,
                                includeAlgae = FALSE, includeBryophyta = FALSE,
                                includeFungi = FALSE, includeSubspecies = FALSE,
                                includeGenus = FALSE, includeFamily = FALSE) {
-    if(results_dir == "") results_dir <- "results"
+    if(is.null(checklist_dir)) {
+        results_dir <- Sys.getenv("RESULTS_DIR")
+        if(results_dir == "") results_dir <- "results"
+        checklist_dir <- file.path(results_dir, "checklist")
+    }
+    if(!dir.exists(checklist_dir)) dir.create(checklist_dir, recursive = TRUE)
 
     if(is.null(uc_line)) {
         uc_line <- data.frame(name = Nome_UC, stringsAsFactors = FALSE)
@@ -282,18 +287,6 @@ makeThreeChecklists <- function(Nome_UC, total, uc_line = NULL,
 
     print(paste("Found", nrow(total), "records."))
     uc_line$NumRecords <- nrow(total)
-
-    # Order occs
-    total <- total[order(total$taxon.rank, total$tax.check,
-                         total$scientificName.new,
-                         as.numeric(total$year.new),
-                         as.numeric(total$yearIdentified.new),
-                         na.last = FALSE, decreasing = TRUE), ]
-
-    # For records missing a group, try to find it from the family
-    total <- getGroup(total, bf)
-    write.csv(total, file.path(results_dir, "total-treated",
-                               paste0(nome_file, ".csv")), na = "", row.names = FALSE)
 
     # Remove unwanted taxa
     groups <- c("Algae", "Bryophytes", "Fungi")
@@ -364,7 +357,7 @@ makeThreeChecklists <- function(Nome_UC, total, uc_line = NULL,
         unmatched <- dplyr::bind_rows(invalid, unmatched)
         unmatched <- format_list(unmatched, Nome_UC)
         write.csv(unmatched,
-                  file.path(results_dir, "checklist",
+                  file.path(checklist_dir,
                             paste0(nome_file, "_nomesInvalidos.csv")),
                   na = "", row.names = FALSE)
         uc_line$NumNoMatch <- nrow(unmatched)
@@ -410,13 +403,13 @@ makeThreeChecklists <- function(Nome_UC, total, uc_line = NULL,
 
     if(nrow(top) > 0) {
         top <- top[order(top$Grupos, top$Táxon_completo), ]
-        write.csv(top, file.path(results_dir, "checklist",
+        write.csv(top, file.path(checklist_dir,
                                  paste0(nome_file, "_catalogo.csv")),
                   na = "", row.names = FALSE)
     }
     if(nrow(bottom) > 0) {
         bottom <- bottom[order(bottom$Grupos, bottom$Táxon_completo), ]
-        write.csv(bottom, file.path(results_dir, "checklist",
+        write.csv(bottom, file.path(checklist_dir,
                                    paste0(nome_file, "_extra.csv")),
                   na = "", row.names = FALSE)
     }

@@ -10,7 +10,7 @@ makeThreeChecklists(
   uc_line = NULL,
   nome_file = slug(Nome_UC),
   bf = NULL,
-  results_dir = Sys.getenv("RESULTS_DIR"),
+  checklist_dir = NULL,
   includeAlgae = FALSE,
   includeBryophyta = FALSE,
   includeFungi = FALSE,
@@ -35,8 +35,8 @@ version of \code{Nome_UC}.}
 \item{bf}{A data frame containing taxonomic and bibliographic information
 for matching and formatting records.}
 
-\item{results_dir}{Directory where the results will be saved. Defaults to the
-\code{RESULTS_DIR} environment variable or "results" if not set.}
+\item{checklist_dir}{Directory where checklist CSV files will be saved.
+Defaults to \code{RESULTS_DIR/checklist} or \code{results/checklist}.}
 
 \item{includeAlgae}{Logical, should algae records be included?}
 

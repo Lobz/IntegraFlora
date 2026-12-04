@@ -58,15 +58,29 @@ for(i in 1:sample_size){
     nome_file <- slug(uc_data$name)
 
     load(file=file.path(results_dir, "total", paste0(nome_file,".rda")))
+    print(paste("Found", nrow(total), "records."))
 
-    print(paste("Found",nrow(total),"records."))
+    # Order occs
+    total <- total[order(total$taxon.rank, total$tax.check,
+                         total$scientificName.new,
+                         as.numeric(total$year.new),
+                         as.numeric(total$yearIdentified.new),
+                         na.last = FALSE, decreasing = TRUE), ]
+
+    # For records missing a group, try to find it from the family
+    total <- getGroup(total, bf)
+
+    write.csv(total, file.path(results_dir, "total-treated",
+                               paste0(nome_file, ".csv")),
+              na = "", row.names = FALSE)
+
     ucs[i,] <- makeThreeChecklists(
         Nome_UC = Nome_UC,
         total = total,
         uc_line = uc_data,
         nome_file = nome_file,
         bf = bf,
-        results_dir = results_dir,
+        checklist_dir = file.path(results_dir, "checklist"),
         includeAlgae = includeAlgae,
         includeBryophyta = includeBryophyta,
         includeFungi = includeFungi,
