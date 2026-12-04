@@ -278,6 +278,11 @@ makeThreeChecklists <- function(Nome_UC, total, uc_line = NULL,
         }
     }
 
+    # make sure data as group
+    if(!"group" %in% names(total)) {
+        total <- getGroup(total)
+    }
+
     summary_names <- c("NumRecords", "NumTaxons", "NumSpecies", "NumGenus",
                        "NumFamilies", "NumOuro", "NumPrata", "NumBronze",
                        "NumLatao", "NumNoMatch")

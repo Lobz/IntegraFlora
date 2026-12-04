@@ -65,8 +65,12 @@ apply_corrections <- function(x, corrections_dir = "data-input/Occurrences/Corre
         # Read the actual correction values and apply them to the main dataset.
         correction_dt <- utils::read.csv(correction_path, stringsAsFactors = FALSE,
             na.strings = c("", "NA"), ...)
-        x <- apply_single_correction(x, correction_dt = correction_dt,
+        tryCatch({
+            x <- apply_single_correction(x, correction_dt = correction_dt,
                                     id_cols = id_cols, target_cols = target_cols)
+        }, error = function(e) {
+            warning(e)
+        })
     }
 
     x

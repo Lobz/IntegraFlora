@@ -235,7 +235,7 @@ summary(ucs$NumRecords)
 
 print("Making state checklists...")
 
-ucs[i,] <- makeThreeChecklists(
+makeThreeChecklists(
     Nome_UC = STATEPROVINCE,
     total = corpus,
     checklist_dir = results_dir,
