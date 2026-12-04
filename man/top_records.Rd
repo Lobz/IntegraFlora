@@ -2,10 +2,31 @@
 % Please edit documentation in R/create_list_file.R
 \name{top_records}
 \alias{top_records}
-\title{Get the best records for each taxon}
+\title{Select the best and additional records for each taxon}
 \usage{
 top_records(x, n = 5)
 }
+\arguments{
+\item{x}{A data frame containing at least \code{Táxon_completo}, \code{ConfiançaLoc},
+\code{ConfiançaID}, \code{Imagens}, \code{AnoColeta}, and \code{AnoID} columns.}
+
+\item{n}{Maximum number of additional records to return for each taxon.
+Defaults to 5.}
+}
+\value{
+A named list with two data frames: \code{top}, containing one selected
+record per taxon, and \code{extra}, containing the additional records retained
+for each taxon.
+}
 \description{
-Get the best records for each taxon
+Orders records according to locality confidence, identification confidence,
+the presence of images, collection year, and identification year.  The first
+record for each taxon in the ordered data frame is returned in \code{top}, while
+up to \code{n} additional records are returned in \code{extra}.
+}
+\details{
+Records are ranked in decreasing order of locality confidence,
+identification confidence, image availability, collection year, and
+identification year. If a record is missing a taxon name, it can be selected
+as a separate group.
 }

@@ -2,10 +2,25 @@
 % Please edit documentation in R/create_list_file.R
 \name{getBarcode}
 \alias{getBarcode}
-\title{Get the best barcode for each record}
+\title{Select a barcode-like identifier for each occurrence}
 \usage{
 getBarcode(x)
 }
+\arguments{
+\item{x}{A data frame with \code{barcode}, \code{catalogNumber}, \code{associatedMedia},
+and \code{numTombo} columns.}
+}
+\value{
+A character vector containing the selected identifier for each
+record.
+}
 \description{
-Get the best barcode for each record
+Chooses the preferred identifier from the barcode, catalog number, an
+identifier embedded in associated media, or the tomb record number.
+}
+\details{
+The selection order is: (1) \code{barcode}, (2) \code{catalogNumber} when it contains
+letters, (3) the first alphanumeric-like identifier matching letters followed
+by numbers in \code{associatedMedia}, and (4) \code{numTombo}. Missing values are not
+replaced unless a later non-missing candidate is available.
 }

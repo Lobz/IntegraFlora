@@ -2,10 +2,26 @@
 % Please edit documentation in R/create_list_file.R
 \name{formatRDS}
 \alias{formatRDS}
-\title{Create RDS file for exporting}
+\title{Rename export columns from processed corpus fields}
 \usage{
 formatRDS(corpus)
 }
+\arguments{
+\item{corpus}{A data frame containing processed occurrence fields. Expected
+internal column names are the \code{name1} values in \code{data/names.csv}.}
+}
+\value{
+A data frame whose selected columns have public export names from
+the \code{name2} column of \code{data/names.csv}. Missing \code{municipality} values are
+filled from the corresponding values in \code{corpus}.
+}
 \description{
-Create RDS file for exporting
+Reads the package's \code{data/names.csv} mapping, subsets the processed corpus
+to fields listed in that file, and replaces internal column names with their
+export names.
+}
+\details{
+The mapping file is read relative to the current working directory. It must
+therefore be called from the package project directory or after setting the
+working directory appropriately.
 }

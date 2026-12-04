@@ -2,10 +2,30 @@
 % Please edit documentation in R/create_list_file.R
 \name{format_list}
 \alias{format_list}
-\title{Format a list of records}
+\title{Format occurrence records for a species-list table}
 \usage{
 format_list(x, UC)
 }
+\arguments{
+\item{x}{A data frame of processed occurrence records. The function expects
+integraFlora columns such as \code{group}, \code{family.new}, \code{genus.new},
+\code{species.new}, \code{scientificNameFull}, \code{originFile}, \code{downloadedFrom}, and
+the standard taxonomic and collection fields.}
+
+\item{UC}{Conservation-unit identifier or name added to every output record.}
+}
+\value{
+A data frame with one row per input record and columns for the
+conservation unit, taxonomic information, barcode, data source, collection,
+locality, and identification details.
+}
 \description{
-Format a list of records
+Converts the processed occurrence columns used by integraFlora into the
+Portuguese-labelled columns displayed in exported species lists. The result
+is sorted by complete taxon name.
+}
+\details{
+Taxonomic and locality confidence levels are translated to Portuguese medals:
+\code{unknown}/\code{None} becomes \code{Latão}, \code{low}/\code{Low} becomes \code{Bronze},
+\code{medium}/\code{Medium} becomes \code{Prata}, and \code{high}/\code{High} becomes \code{Ouro}.
 }

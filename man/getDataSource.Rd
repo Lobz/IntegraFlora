@@ -2,10 +2,27 @@
 % Please edit documentation in R/create_list_file.R
 \name{getDataSource}
 \alias{getDataSource}
-\title{Get the data source from the origin file}
+\title{Identify the occurrence data source}
 \usage{
 getDataSource(x, d)
 }
+\arguments{
+\item{x}{Character vector containing origin file names or paths.}
+
+\item{d}{Character vector containing download locations or source names.
+Used as a fallback for identifying GBIF records.}
+}
+\value{
+A character vector of the same length as \code{x}, with values such as
+\code{speciesLink}, \code{SiBBr}, \code{GBIF}, \code{JABOT}, \code{Reflora},
+\verb{Catalogo de Plantas das UCs do Brasil}, or \code{Outros}.
+}
 \description{
-Get the data source from the origin file
+Infers a normalized data-source label from the origin file name and, when
+necessary, the download location.
+}
+\details{
+Tests are evaluated in this order: speciesLink/splink, SiBBr, GBIF, JABOT,
+Reflora, and Catalogo. A record matching none of these patterns is labelled
+\code{Outros}.
 }

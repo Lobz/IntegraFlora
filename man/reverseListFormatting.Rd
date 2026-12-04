@@ -2,16 +2,22 @@
 % Please edit documentation in R/create_list_file.R
 \name{reverseListFormatting}
 \alias{reverseListFormatting}
-\title{Return a checklist file to a DWC format}
+\title{Convert a formatted checklist to Darwin Core-style fields}
 \usage{
 reverseListFormatting(x)
 }
 \arguments{
-\item{x}{A data.frame}
+\item{x}{A data frame returned by \code{format_list()} or with the same column
+names.}
 }
 \value{
-A data.frame formatted with formatDwc
+A data frame with Darwin Core-style columns including \code{family},
+\code{genus}, \code{species}, \code{scientificName}, \code{barcode}, \code{recordedBy}, \code{year}, and
+locality fields. Repeated authorship is removed by
+\code{removeRepeatedAuthorship()}.
 }
 \description{
-Return a checklist file to a DWC format
+Reverses the Portuguese-labelled format produced by \code{format_list()} and
+restores the field names used for occurrence-style processing. It also
+removes authorship that is repeated inside \code{scientificName}.
 }

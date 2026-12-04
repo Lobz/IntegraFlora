@@ -4,7 +4,7 @@
 \alias{subsetToProvince}
 \title{Subset to Province}
 \usage{
-subsetToProvince(x)
+subsetToProvince(x, stateProvince = STATEPROVINCE)
 }
 \arguments{
 \item{x}{A data.frame containing occurrence data.}
