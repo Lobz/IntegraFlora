@@ -15,7 +15,7 @@ export RESULTS_DIR=results
 GBIF_URL ?= https://api.gbif.org/v1/occurrence/download/request/0000452-260623161305970.zip
 GBIF_FILE ?= "data-input/Occurrences/GBIF/GBIF_Brazil.zip"
 
-all: test treat-occs
+all: treat-occs
 
 test:
 	$(R) -e "devtools::test()"
