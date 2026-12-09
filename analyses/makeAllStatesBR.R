@@ -26,9 +26,6 @@ for(x in states) {
     print(paste("Starting state ", x))
     st_dir <- paste0(results_folder, slug(x))
 
-    # change conf
-    system(paste0("bash changeConf.sh \"", x, '\"'))
-
     # make sure folder exists
     if(!dir.exists(st_dir)) {
         dir.create(st_dir)
@@ -38,5 +35,5 @@ for(x in states) {
     # system(paste0("cp -nav data-tmp/*.rda ", st_dir, "/"))
 
     # make
-    system(paste0("make DATASTATE=", st_dir, " RESULTS_DIR=", st_dir))
+    system(paste0("make DATASTATE=", st_dir, " RESULTS_DIR=", st_dir, " STATE=\"", x, "\" -n"))
 }
