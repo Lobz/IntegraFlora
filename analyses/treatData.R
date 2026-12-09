@@ -4,14 +4,12 @@ source("config.R")
 
 if(!exists("STATEPROVINCE")) STATEPROVINCE <- "São Paulo"
 STATE <- Sys.getenv("STATE")
-args <- commandArgs()
-last_default <- which(args=="--args")
-if(length(args) > last_default){
-    args <- args[(last_default+1):length(args)]
+args <- commandArgs(trailingOnly = TRUE)
+if(length(args) > 0L){
     STATE <- paste(args, collapse = " ")
 }
 
-if(STATE == "") STATE <- STATEPROVINCE
+if(length(STATE) == 0L || is.na(STATE) || STATE == "") STATE <- STATEPROVINCE
 STATEPROVINCE <- STATE
 
 results_dir <- Sys.getenv("RESULTS_DIR")
