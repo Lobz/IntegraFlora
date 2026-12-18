@@ -45,9 +45,15 @@ subsetToProvince <- function(x, stateProvince = STATEPROVINCE) {
     tab(x$stateProvince.correct)
     tab(x$municipality.new[is.na(x$stateProvince.correct)])
     if(stateProvince %in% c("none","",NA,"noState")) {
-        x <- subset(x, is.na(stateProvince.correct))
+        print("Subset to state NA")
+        correctState <- is.na(stateProvince.correct)
+        tab(correctState)
+        x <- x[correctState,]
     } else {
-        x <- subset(x, stateProvince.correct %in% stateProvince)
+        print(paste("Subset to state", stateProvince))
+        correctState <- x$stateProvince.correct %in% stateProvince
+        tab(correctState)
+        x <- x[correctState,]
     }
 
     # Select only records that have SOME location info
