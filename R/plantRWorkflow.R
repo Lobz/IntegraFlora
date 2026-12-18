@@ -76,17 +76,9 @@ plantRWorkflow_part2 <- function(x, stateProvince = STATEPROVINCE) {
     x$tax.check <- factor(x$tax.check, levels = c("unknown", "low", "medium", "high"), ordered = T)
 
     print("Validating geolocation info...")
-    if (!exists("latamMap")) {
-        assign("latamMap", plantR::latamMap, envir = .GlobalEnv)
-    }
-    if (!exists("worldMap")) {
-        assign("worldMap", plantR::worldMap, envir = .GlobalEnv)
-    }
-    map <- get("latamMap", envir = .GlobalEnv)$brazil
+    map <- plantR::latamMap$brazil
     map <- subset(map, NAME_1 == tolower(plantR::rmLatin(stateProvince)))
-    x <- plantR::validateCoord(x, high.map = map) # WORKING
-    x <- tryAgain(x, function(x) is.na(x$decimalLatitude.new), plantR::formatCoord)
-    x <- tryAgain(x, function(x) is.na(x$geo.check), plantR::validateCoord, high.map=map)
+    x <- plantR::validateCoord(x, low.map = plantR::worldMap, high.map = map) # WORKING
     tab(is.na(x$geo.check))
     table(x$geo.check, x$origin.coord)
 

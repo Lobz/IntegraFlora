@@ -38,8 +38,8 @@ Estação Ecológica Juréia-Itatins,São Paulo,QUALQUER,Estação Ecológica Ju
 RESERVA BIOLÓGICA ALTO DA SERRA,São Paulo,Qualquer,E.B. do Alto da Serra,Igual,Ouro,
 PARQUE ESTADUAL VASSUNUNGA,São Paulo,Qualquer,Gleba de Cerrado Pé de Gigante,Loc. dentro da UC,Ouro,
 ÁREA DE PROTEÇÃO AMBIENTAL CUESTA GUARANI,São Paulo,Qualquer,Fazenda Palmeira da Serra,Loc. dentro da UC,Ouro,
-ÁREA DE RELEVANTE INTERESSE ECOLÓGICO ILHAS DA QUEIMADA GRANDE E QUEIMADA PEQUENA,São Paulo,Qualquer,ARIE das Ilhas Queimada Pequena e Queimada Grande,Igual,Ouro,
-ÁREA DE RELEVANTE INTERESSE ECOLÓGICO ILHAS QUEIMADA GRANDE E QUEIMADA PEQUENA,São Paulo,Qualquer,Ilha Queimada Grande,Loc. dentro da UC,Ouro,
+ÁREA DE RELEVANTE INTERESSE ECOLÓGICO ILHAS DA QUEIMADA GRANDE E QUEIMADA PEQUENA,São Paulo,Qualquer,ARIE das Ilhas da Queimada Pequena e da Queimada Grande,Igual,Ouro,
+ÁREA DE RELEVANTE INTERESSE ECOLÓGICO ILHAS QUEIMADA GRANDE E QUEIMADA PEQUENA,São Paulo,Qualquer,Ilha da Queimada Grande,Loc. dentro da UC,Ouro,
 ÁREA DE PROTEÇÃO AMBIENTAL VÁRZEA DO TIETÊ,São Paulo,Qualquer,APA do Rio Tietê César de Sousa,Loc. dentro da UC,Ouro,"Provavelmente se refere à porção da APA Várzea do Rio Tietê mais próxima ao distrito Cezar de Souza, em Mogi das Cruzes"
 RESERVA BIOLÓGICA ALTO DA SERRA,São Paulo,Paranapiacaba,Alto da Serra,Igual,,
 PARQUE ESTADUAL FONTES DO IPIRANGA,São Paulo,São Paulo,Parque do Estado,Igual,Ouro,
@@ -152,7 +152,7 @@ Parque Estadual Ilha Anchieta,São Paulo,,Reserva Florestal da Bocaina,Loc. dent
 Reserva Ecológica da Juatinga,Rio de Janeiro,,Reserva Florestal da Bocaina,Loc. dentro da UC,,
 Área de Proteção Ambiental de Cairuçu,Rio de Janeiro,,Reserva Florestal da Bocaina,Loc. dentro da UC,,
 PARQUE NACIONAL SERRA DA BOCAINA,São Paulo,,Reserva Florestal da Bocaina,Loc. dentro da UC,,
-PARQUE ESTADUAL SERRA DO MAR,São Paulo,Cubatão,Parque Ecológico Perequê,Disjunto,,"Aparentemente, o Parque Ecológico Perequê faz limite com o Parque Estadual Serra do Mar núcleo Itutinga Pilões ao Norte. No site para agendamento de visitas, á essa menção 
+PARQUE ESTADUAL SERRA DO MAR,São Paulo,Cubatão,Parque Ecológico Perequê,Disjunto,,"Aparentemente, o Parque Ecológico Perequê faz limite com o Parque Estadual Serra do Mar núcleo Itutinga Pilões ao Norte. No site para agendamento de visitas, á essa menção
 https://itutingapiloes.ingressosparquespaulistas.com.br/produto/ff-pesm-itutinga-piloes-trilha-cachoeira-veu-da-noiva-parque-municipal-pereque-cubatao?divisao=0"
 PARQUE ESTADUAL SERRA DO MAR,,,Serra do Mar,UC dentro da loc.,Bronze,
 Parque Nacional da Serra da Bocaina,,,Serra do Mar,UC dentro da loc.,Bronze,
@@ -190,7 +190,7 @@ APA da Serrinha do Alambari,Rio de Janeiro,,Serra da Mantiqueira,,,
 ÁREA DE PROTEÇÃO AMBIENTAL SÃO FRANCISCO XAVIER,São Paulo,,Serra da Mantiqueira,,,
 Parque Natural Municipal Garganta do Registro,Minas Gerais,,Serra da Mantiqueira,,,
 RESERVA PARTICULAR DO PATRIMÔNIO NATURAL PEDRA DA MINA,São Paulo,,Serra da Mantiqueira,,,
-Reserva Particular do Patrimônio Natural (RPPN) Alto Montana,Minas Gerais,,Serra da Mantiqueira,,,
+Reserva Particular do Patrimônio Natural (RPPN) Alto Montana ,Minas Gerais,,Serra da Mantiqueira,,,
 RESERVA PARTICULAR DO PATRIMÔNIO NATURAL PICO DOS TRÊS ESTADOS,Minas Gerais,,Serra da Mantiqueira,,,
 RESERVA PARTICULAR DO PATRIMÔNIO NATURAL AGULHAS NEGRAS,Rio de Janeiro,,Serra da Mantiqueira,,,
 ÁREA DE PROTEÇÃO AMBIENTAL CANANÉIA-IGUAPÉ-PERUÍBE,São Paulo,QUALQUER,Estrada Cananéia,Loc. dentro da UC,Ouro,
@@ -199,7 +199,7 @@ PARQUE ESTADUAL LAGAMAR DE CANANÉIA,São Paulo,,Estrada Cananéia,,,
 Reserva Biológica da Serra do Japí,,,,Intersecção,Bronze,https://serradojapi.jundiai.sp.gov.br/rebio/
 ÁREA DE PROTEÇÃO AMBIENTAL CABREÚVA,,,,Intersecção,Prata,"41,1%"
 Reserva de Biosfera da Mata Atlântica,,,,,,colocar? Não entendi se conta como UC
-Estação Ecológica Valinhos,São Paulo,Valinhos,Estação Ecológica,Igual,Ouro,
+Estação Ecológica Valinhos,São Paulo,Valinhos,Estação Ecológica ,Igual,Ouro,
 ÁREA DE PROTEÇÃO AMBIENTAL SISTEMA CANTAREIRA,São Paulo,Qualquer,Serra da Cantareira,Loc. dentro da UC,Ouro,
 PARQUE ESTADUAL CANTAREIRA,São Paulo,,Serra da Cantareira,Intersecção,Bronze,"12,22%. Área do Parque segundo o Guia de Áreas Protegidas da Fundação Florestal dividida pela estimativa da parea da serra presente em documentos e estudos citados no artigo da Serra da Cantareira no Wikipedia"
 PARQUE ESTADUAL RESTINGA DE BERTIOGA,São Paulo,Bertioga,Mata de Restinga,Intersecção,Ouro,Abriga 98% dos remanescentes de mata de restinga da Baixada Santista
@@ -241,7 +241,7 @@ FLORESTA ESTADUAL ANGATUBA,São Paulo,Qualquer,Floresta de Angatuba,Igual,Ouro,
 Floresta Estadual de Botucatu,São Paulo,Qualquer,Estrada Municipal Represa do Rio Pardo,Disjunto,Bronze,Serve como delimitação da parte norte
 PARQUE ESTADUAL ITINGUÇU,São Paulo,Qualquer,Parque Estadual da Juréia,,,
 PARQUE ESTADUAL PRELADO,São Paulo,Qualquer,Parque Estadual da Juréia,,,
-ESTAÇÃO ECOLÓGICA BANANAL,São Paulo,Bananal,Estação Ecológica,Igual,Ouro,
+ESTAÇÃO ECOLÓGICA BANANAL,São Paulo,Bananal,Estação Ecológica ,Igual,Ouro,
 Reserva Biológica Alto da Serra de Paranapiacaba,São Paulo,,Reserva Biológica de Paranapiacaba,Igual,Ouro,
 ÁREA DE RELEVANTE INTERESSE ECOLÓGICO MATÃO DE COSMÓPOLIS,São Paulo,Cosmópolis,Usina Ester,UC dentro da loc.,Bronze,Em torno de 2%
 PARQUE ESTADUAL SERRA DO MAR,São Paulo,Qualquer,Serra do Mar,Igual,Ouro,
@@ -268,11 +268,11 @@ PARQUE ESTADUAL PORTO FERREIRA,São Paulo,Qualquer,Reserva Estadual de Porto Fer
 PARQUE ESTADUAL RESTINGA DE BERTIOGA,São Paulo,Qualquer,Praia do Itaguaré,UC dentro da loc.,Prata,"Se a amostra for de restinga, floresta ou manguezal, ela pertence ao PERB. Se for retirada da área costeira/marítima, pertence à APA MARINHA DO LITORAL CENTRO"
 PARQUE ESTADUAL RESTINGA DE BERTIOGA,São Paulo,Qualquer,Praia de Itaguaré,UC dentro da loc.,,
 PARQUE ESTADUAL RESTINGA DE BERTIOGA,São Paulo,Bertioga,fazenda pintos,Loc. dentro da UC,Ouro,
-PARQUE ESTADUAL RIO TURVO,São Paulo,Qualquer,Parque Estadual de Jacupiranga,UC dentro da loc.,Bronze,"Ocupa 73.893,87 dos 154.872,17 do antigo PE, o que equivale a 47.71%
+PARQUE ESTADUAL RIO TURVO,São Paulo,Qualquer ,Parque Estadual de Jacupiranga,UC dentro da loc.,Bronze,"Ocupa 73.893,87 dos 154.872,17 do antigo PE, o que equivale a 47.71%
 https://www.al.sp.gov.br/repositorio/legislacao/lei/2008/lei-12810-21.02.2008.html"
-PARQUE ESTADUAL RIO TURVO,São Paulo,Qualquer,Núcleo do Cedro,Igual,Ouro,
-PARQUE ESTADUAL SERRA DO MAR,São Paulo,Qualquer,Estação Biológica de Boracéia,Loc. dentro da UC,Ouro,Localizada no Núcleo Padre Dória
-PARQUE ESTADUAL SERRA DO MAR,São Paulo,Qualquer,Parque Caminhos do Mar,Loc. dentro da UC,Ouro,"Localizado no Núcleo Itutinga-Pilões
+PARQUE ESTADUAL RIO TURVO,São Paulo,Qualquer ,Núcleo do Cedro,Igual,Ouro,
+PARQUE ESTADUAL SERRA DO MAR,São Paulo,Qualquer ,Estação Biológica de Boracéia,Loc. dentro da UC,Ouro,Localizada no Núcleo Padre Dória
+PARQUE ESTADUAL SERRA DO MAR,São Paulo,Qualquer ,Parque Caminhos do Mar,Loc. dentro da UC,Ouro,"Localizado no Núcleo Itutinga-Pilões
 https://caminhosdomar.com.br/concessao/?utm_source=www.google.com"
 PARQUE ESTADUAL SERRA DO MAR,São Paulo,Ubatuba,Fazenda Capricórnio,Intersecção,Bronze,Aparentemente funciona como zona de amortecimento do Parque e é listada em artigos como parceira de pesquisa do Núcleo Picinguaba
 PARQUE ESTADUAL SERRA DO MAR,São Paulo,Qualquer,Núcleo Cunha,Loc. dentro da UC,Ouro,
@@ -342,3 +342,20 @@ Estação Experimental de Itararé,São Paulo,Itararé,Fazenda Ventania,Igual,Ou
 PE Assessoria da Reforma Agrária,São Paulo,Valinhos,PE da ARA,Igual,Ouro,
 PE Assessoria da Reforma Agrária,São Paulo,Valinhos,PEARA,Igual,Ouro,
 PE Assessoria da Reforma Agrária,São Paulo,Valinhos,Reforma Agrária,Igual,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Iguape,EEJI,Igual,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Aguapeu,EEJI,Igual,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Iguape,Rio Verde,Loc. dentro da UC,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Iguape,Grajaúna,Loc. dentro da UC,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Iguape,Cachoeira do Guilherme,Loc. dentro da UC,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Iguape,Cachoeira do Salto,Loc. dentro da UC,Ouro,
+Estação Ecológica Juréia-Itatins,São Paulo,Iguape,Trilha (da|em direção à|para a) Figueira,Loc. dentro da UC,Ouro,
+PE PRELADO,São Paulo,Iguape,Posto de Fiscalização da SEMA,Loc. dentro da UC,Ouro,
+PE PRELADO,São Paulo,Iguape,Praia da Juréia,Loc. dentro da UC,Ouro,
+PE ITINGUÇU,São Paulo,Peruíbe,Guarauzinho,Loc. dentro da UC,Ouro,
+PE ITINGUÇU,São Paulo,Peruíbe,Arpoador,Loc. dentro da UC,Ouro,
+PE ITINGUÇU,São Paulo,Peruíbe,Paranapoã,Loc. dentro da UC,Ouro,
+PE ITINGUÇU,São Paulo,Peruíbe,Trilha do Fundão,Loc. dentro da UC,Ouro,
+PE ITINGUÇU,São Paulo,Peruíbe,Trilha do Morro Fernando,Loc. dentro da UC,Ouro,
+PE ITINGUÇU,São Paulo,Iguape,Guarauzinho,Loc. dentro da UC,Ouro,
+RDS DESPRAIADO,São Paulo,Iguape,despraiado,Loc. dentro da UC,Ouro,
+RDS BARRA DO UNA,São Paulo,Iguape,barra do una,Loc. dentro da UC,Ouro,
