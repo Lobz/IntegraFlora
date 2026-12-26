@@ -67,7 +67,7 @@ $(DATATMP)/all_data.rda: analyses/joinData.R $(DATATMP)/gbif.rda $(DATATMP)/jabo
 $(DATATMP)/treated_data_all.rda: analyses/treatData_part1.R $(DATATMP)/all_data.rda data-input/Locations/extraTables/uniqueMunicipalities.csv data-input/Locations/extraTables/municipalityGazetteer.csv data-input/Locations/extraTables/locGazetteer.csv R/fixLocation.R
 	$(R) "analyses/treatData_part1.R"
 
-$(DATASTATE)/corpus-full.rda: analyses/treatData.R config.R $(DATATMP)/treated_data_all.rda R/plantRWorkflow.R R/getTaxonId.R
+$(DATASTATE)/corpus-full.rda: analyses/treatData.R config.R $(DATATMP)/treated_data_all.rda R/getTaxonId.R
 	$(R) "analyses/treatData.R"
 
 treated-data/noStateInfo.rds: analyses/treatData.R config.R $(DATATMP)/treated_data_all.rda R/plantRWorkflow.R R/getTaxonId.R

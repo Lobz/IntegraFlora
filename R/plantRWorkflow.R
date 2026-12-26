@@ -35,6 +35,7 @@ plantRWorkflow_part1 <- function(x, project_root = ".") {
 #'
 #' This function subsets a data.frame to a specific country and state/province, and removes records that have no location information.
 #' @param x A data.frame containing occurrence data.
+#' @param subsetToProvince The official state or province name
 #' @export
 subsetToProvince <- function(x, stateProvince = STATEPROVINCE) {
     print("Subsetting to state...")
@@ -46,7 +47,7 @@ subsetToProvince <- function(x, stateProvince = STATEPROVINCE) {
     tab(x$municipality.new[is.na(x$stateProvince.correct)])
     if(stateProvince %in% c("none","",NA,"noState")) {
         print("Subset to state NA")
-        correctState <- is.na(stateProvince.correct)
+        correctState <- is.na(x$stateProvince.correct)
         tab(correctState)
         x <- x[correctState,]
     } else {
